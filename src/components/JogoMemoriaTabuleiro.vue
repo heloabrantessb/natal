@@ -23,8 +23,39 @@ const cartas = ref<Carta[]>([
   { id: 12, valor: 'F', virada: false, combinada: false }
 ])
 
+const cartasSelecionadas = ref<Carta[]>([])
+
 function virarCarta(carta: Carta){
-  carta.virada = !carta.virada
+  if (carta.virada || cartasSelecionadas.value.length >= 2) {
+    return
+  }
+  carta.virada = true
+  cartasSelecionadas.value.push(carta)
+
+  if(cartasSelecionadas.value.length < 2){
+    return
+  }
+
+  if(cartasSelecionadas.value.length === 2){
+    const carta1 = cartasSelecionadas.value[0]
+    const carta2 = cartasSelecionadas.value[1]
+
+    if(!carta1 || !carta2){
+      return
+    }
+
+    if(carta1.valor === carta2.valor){
+      carta1.combinada = true
+      carta2.combinada = true
+      cartasSelecionadas.value = []
+    } else {
+      setTimeout(() => {
+        carta1.virada = false
+        carta2.virada = false
+        cartasSelecionadas.value = []
+      }, 800)
+    }
+  }
 }
 
 </script>
