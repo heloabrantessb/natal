@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { Carta } from '@/types/carta'
+import { NOMES_CARTAS } from '@/data/cartas'
+import { ICONES_CARTAS } from '@/components/icones'
 
 defineProps<{
   carta: Carta
@@ -15,10 +17,10 @@ const emit = defineEmits<{
     type="button"
     class="carta"
     :class="{ 'carta--virada': carta.virada, 'carta--combinada': carta.combinada }"
-    :aria-label="carta.virada ? `Carta ${carta.valor}` : 'Carta virada para baixo'"
+    :aria-label="carta.virada ? NOMES_CARTAS[carta.valor] : 'Carta virada para baixo'"
     @click="emit('virar')"
   >
-    <span v-if="carta.virada">{{ carta.valor }}</span>
+    <component :is="ICONES_CARTAS[carta.valor]" v-if="carta.virada" class="carta__icone" />
     <span v-else>?</span>
   </button>
 </template>
@@ -42,6 +44,11 @@ const emit = defineEmits<{
   /* Evita o atraso de duplo toque e o destaque azul ao tocar no celular. */
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+}
+
+.carta__icone {
+  width: 70%;
+  height: 70%;
 }
 
 .carta:focus-visible {
