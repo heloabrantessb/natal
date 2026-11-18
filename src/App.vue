@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import JogoMemoriaTabuleiro from './components/JogoMemoriaTabuleiro.vue'
+import JogoMemoriaTabuleiro from '@/components/jogo/JogoMemoriaTabuleiro.vue'
 </script>
 
 <template>
