@@ -7,3 +7,11 @@ import JogoMemoriaTabuleiro from '@/components/jogo/JogoMemoriaTabuleiro.vue'
     <JogoMemoriaTabuleiro />
   </main>
 </template>
+
+<style scoped>
+.jogo-view {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+</style>
