@@ -45,7 +45,7 @@ const emit = defineEmits<{
 }
 
 .carta:focus-visible {
-  outline: 3px solid hsla(160, 100%, 37%, 1);
+  outline: 3px solid var(--color-destaque);
   outline-offset: 2px;
 }
 </style>
