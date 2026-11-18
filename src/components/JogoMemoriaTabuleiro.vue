@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-
-interface Carta {
-  id: number;
-  valor: string;
-  virada: boolean;
-  combinada: boolean;
-}
+import type { Carta } from '@/types/carta'
 
 const cartas = ref<Carta[]>([
   { id: 1, valor: 'A', virada: false, combinada: false },
