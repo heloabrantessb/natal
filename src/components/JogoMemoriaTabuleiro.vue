@@ -1,21 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { Carta } from '@/types/carta'
+import { criarBaralho } from '@/data/cartas'
 
-const cartas = ref<Carta[]>([
-  { id: 1, valor: 'A', virada: false, combinada: false },
-  { id: 2, valor: 'A', virada: false, combinada: false },
-  { id: 3, valor: 'B', virada: false, combinada: false },
-  { id: 4, valor: 'B', virada: false, combinada: false },
-  { id: 5, valor: 'C', virada: false, combinada: false },
-  { id: 6, valor: 'C', virada: false, combinada: false },
-  { id: 7, valor: 'D', virada: false, combinada: false },
-  { id: 8, valor: 'D', virada: false, combinada: false },
-  { id: 9, valor: 'E', virada: false, combinada: false },
-  { id: 10, valor: 'E', virada: false, combinada: false },
-  { id: 11, valor: 'F', virada: false, combinada: false },
-  { id: 12, valor: 'F', virada: false, combinada: false }
-])
+const cartas = ref<Carta[]>(criarBaralho())
 
 const cartasSelecionadas = ref<Carta[]>([])
 
