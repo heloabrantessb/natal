@@ -5,7 +5,61 @@
   --espaco-pagina: clamp(1rem, 4vw, 2rem);
 }
 
+body {
+  /* Céu noturno: brilho suave no topo escurecendo até o verde profundo. */
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(242, 193, 78, 0.18), transparent 60%),
+    linear-gradient(180deg, var(--natal-verde-noite), var(--natal-verde-noite-profundo));
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/*
+ * Neve caindo, só com CSS: duas camadas de flocos (radial-gradient) em
+ * mosaico, deslocadas para baixo com transform. A camada ::after é maior,
+ * mais lenta e mais transparente, dando sensação de profundidade.
+ */
+body::before,
+body::after {
+  --tamanho-mosaico: 200px;
+  content: '';
+  position: fixed;
+  inset: calc(-1 * var(--tamanho-mosaico)) 0 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 90px 120px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 150px 60px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 60px 170px, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 180px 180px, #fff 50%, transparent 51%);
+  background-size: var(--tamanho-mosaico) var(--tamanho-mosaico);
+  opacity: 0.8;
+  animation: neve-cair 10s linear infinite;
+}
+
+body::after {
+  --tamanho-mosaico: 320px;
+  opacity: 0.45;
+  animation-duration: 18s;
+}
+
+@keyframes neve-cair {
+  to {
+    transform: translateY(var(--tamanho-mosaico));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
+
 #app {
+  position: relative;
+  z-index: 1;
   max-width: 1280px;
   min-height: 100vh;
   min-height: 100dvh;
