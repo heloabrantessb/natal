@@ -24,10 +24,10 @@ const { cartas, virarCarta } = useJogoMemoria()
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.5rem, 2vw, 1rem);
   /*
-   * Largura limitada também pela altura da tela, para as 3 linhas caberem
+   * Largura limitada também pela altura disponível, para as 3 linhas caberem
    * com o celular deitado: 3 linhas de cartas quadradas ocupam ~3/4 da largura.
+   * A view pode informar --altura-disponivel; sem ela, usa a tela inteira.
    */
-  width: min(100%, 560px, (100vh - 2 * var(--espaco-pagina)) * 4 / 3);
-  width: min(100%, 560px, (100dvh - 2 * var(--espaco-pagina)) * 4 / 3);
+  width: min(100%, 560px, var(--altura-disponivel, 100vh - 2 * var(--espaco-pagina)) * 4 / 3);
 }
 </style>
