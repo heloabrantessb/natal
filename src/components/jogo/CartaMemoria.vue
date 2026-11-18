@@ -100,6 +100,32 @@ const emit = defineEmits<{
     box-shadow 0.3s;
 }
 
+/* Par encontrado: moldura verde pinheiro com brilho dourado pulsando uma vez. */
+.carta--combinada .carta__frente {
+  border-color: var(--natal-verde-claro);
+  box-shadow:
+    0 0 0 3px var(--natal-dourado),
+    0 0 18px rgba(242, 193, 78, 0.7);
+  animation: brilho-par 0.8s ease-out;
+}
+
+@keyframes brilho-par {
+  0% {
+    box-shadow:
+      0 0 0 3px var(--natal-dourado),
+      0 0 0 rgba(242, 193, 78, 0);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px var(--natal-dourado-claro),
+      0 0 32px rgba(242, 193, 78, 1);
+  }
+}
+
+.carta--combinada {
+  cursor: default;
+}
+
 .carta__icone {
   width: 70%;
   height: 70%;
@@ -119,6 +145,10 @@ const emit = defineEmits<{
 @media (prefers-reduced-motion: reduce) {
   .carta__interior {
     transition: none;
+  }
+
+  .carta--combinada .carta__frente {
+    animation: none;
   }
 }
 </style>
