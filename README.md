@@ -1,54 +1,34 @@
-# .
+# Feliz Natal: jogo da memória
 
-This template should help get you started developing with Vue 3 in Vite.
+Site de Natal com contagem regressiva, árvore em ASCII, pisca-pisca e um jogo da memória com enfeites desenhados em ASCII.
 
-## Recommended IDE Setup
+## Páginas
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Início** (`/`): título "FELIZ NATAL" em ASCII art, árvore com enfeites piscando, contagem até 25 de dezembro e botão para ligar e desligar o pisca-pisca.
+- **Jogo da memória** (`/jogo`): 6 pares de enfeites (árvore, presente, sino, estrela, boneco de neve e bengala doce), com placar de pares, jogadas e tempo.
 
-## Recommended Browser Setup
+## Estrutura
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+```
+src/
+  components/    peças visuais (PiscaPisca, ArvoreAscii, ContagemNatal, CartaMemoria...)
+  composables/   lógica sem visual (useJogoMemoria, useContagemNatal), com testes
+  data/          artes ASCII das cartas e dos títulos
+  views/         HomeView e JogoView
+```
 
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Rodando
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Outros comandos:
 
 ```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
+npm run test:unit   # testes do jogo e da contagem (Vitest)
+npm run type-check  # checagem de tipos
+npm run lint        # oxlint + eslint
+npm run build       # build de produção
 ```

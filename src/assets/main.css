@@ -1,35 +1,125 @@
-@import './base.css';
-
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+/* Identidade dos projetos de Natal: noite azul, Source Code Pro e brilho */
+:root {
+  --noite: #0f0f23;
+  --texto: #e6e6f0;
+  --apagado: #a6a6c4;
+  --ouro: #ffd75e;
+  --ouro-claro: #fff6a8;
+  --pinheiro: #4ade80;
+  --fio: #48555c;
+  --vidro: rgba(255, 255, 255, 0.08);
+  --vidro-borda: rgba(255, 255, 255, 0.2);
+  --fonte: 'Source Code Pro', ui-monospace, monospace;
 }
 
-a,
-.green {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--noite);
+  color: var(--texto);
+  font-family: var(--fonte);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* o varal de luzes passa da largura da tela */
+}
+
+a {
+  color: var(--ouro);
+}
+
+a:hover {
+  color: var(--ouro-claro);
+}
+
+pre {
+  margin: 0;
+  font-family: var(--fonte);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.vidro {
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  font: 600 15px var(--fonte);
   text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
+.btn-principal {
+  background: var(--ouro);
+  border-color: var(--ouro);
+  color: var(--noite);
+}
+
+.btn-principal:hover {
+  background: transparent;
+  color: var(--ouro);
+}
+
+.btn-secundario {
+  background: var(--fio);
+  color: #fff;
+}
+
+.btn-secundario:hover {
+  background: transparent;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ouro);
+  outline-offset: 3px;
+}
+
+/* Texto que pisca junto com o pisca-pisca */
+.aceso {
+  animation: brilha-texto 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes brilha-texto {
+  from {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+  }
+  to {
+    text-shadow:
+      0 0 34px #fff,
+      0 0 10px #fff;
   }
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
-
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
