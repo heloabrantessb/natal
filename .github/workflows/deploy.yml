@@ -1,0 +1,53 @@
+name: Deploy no GitHub Pages
+
+on:
+  push:
+    branches: [feat/tema-natalino]
+  # Permite rodar o deploy manualmente pela aba Actions.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Um deploy por vez; um novo push espera o anterior terminar.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Checa os tipos e gera a pasta dist/.
+      - run: npm run build
+
+      # O Pages responde 404 para /natal/jogo ao recarregar a página. Servindo o
+      # próprio app como 404.html, o Vue Router assume e mostra a página certa.
+      - run: cp dist/index.html dist/404.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
