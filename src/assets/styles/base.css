@@ -1,23 +1,26 @@
-/* Paleta natalina */
+/* Paleta sóbria: noite quase preta, marfim e um âmbar suave como destaque. */
 :root {
-  --natal-vermelho: #b3202a;
-  --natal-vermelho-claro: #d23a44;
-  --natal-vermelho-escuro: #7f141b;
-  --natal-verde: #1f5f3a;
-  --natal-verde-claro: #2e8b57;
-  --natal-verde-noite: #0b2418;
-  --natal-verde-noite-profundo: #06150e;
-  --natal-dourado: #d4a537;
-  --natal-dourado-claro: #f2c14e;
-  --natal-neve: #fdf8ee;
+  --cor-fundo: #0b0f0d;
+  --cor-fundo-elevado: #111714;
+  --cor-fundo-brilho: #16201b;
+  --cor-linha: rgba(232, 228, 218, 0.12);
+  --cor-linha-forte: rgba(232, 228, 218, 0.24);
+  --cor-texto: #e8e4da;
+  --cor-texto-apagado: #8a8f87;
+  --cor-ambar: #d9b26a;
+  --cor-ambar-escuro: #8a6a2c;
+  --cor-pinho: #6f9a7c;
+  --cor-vinho: #d06a5e;
+  --cor-madeira: #7d6448;
+  --cor-papel: #ece6d8;
+  --cor-papel-borda: #d6cfbe;
+  --cor-tinta: #1f2a24;
 }
 
-/* Variáveis semânticas do projeto. O tema é sempre noturno, sem modo claro/escuro. */
+/* Fontes: serifada fina para títulos, monoespaçada (estilo terminal) para o resto. */
 :root {
-  --color-background: var(--natal-verde-noite);
-  --color-text: var(--natal-neve);
-  --color-heading: var(--natal-dourado-claro);
-  --color-destaque: var(--natal-dourado);
+  --fonte-titulo: 'Fraunces', Georgia, serif;
+  --fonte-texto: 'Source Code Pro', ui-monospace, Menlo, Consolas, monospace;
 }
 
 *,
@@ -30,22 +33,10 @@
 
 body {
   min-height: 100vh;
-  color: var(--color-text);
-  background: var(--color-background);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
   line-height: 1.6;
-  font-family:
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    'Fira Sans',
-    'Droid Sans',
-    'Helvetica Neue',
-    sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 15px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

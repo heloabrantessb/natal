@@ -3,45 +3,46 @@
 :root {
   /* Espaço entre a borda da tela e o conteúdo: menor no celular, maior no desktop. */
   --espaco-pagina: clamp(1rem, 4vw, 2rem);
+  /* Altura mínima da navbar fixa no topo; as páginas descontam esse espaço. */
+  --altura-navbar: 3.5rem;
 }
 
 body {
-  /* Céu noturno: brilho suave no topo escurecendo até o verde profundo. */
+  /* Céu noturno: um leve clarão no topo que some no fundo quase preto. */
   background:
-    radial-gradient(ellipse at 50% -10%, rgba(242, 193, 78, 0.18), transparent 60%),
-    linear-gradient(180deg, var(--natal-verde-noite), var(--natal-verde-noite-profundo));
+    radial-gradient(ellipse 80% 60% at 50% 0%, var(--cor-fundo-brilho) 0%, transparent 70%),
+    var(--cor-fundo);
   background-attachment: fixed;
   overflow-x: hidden;
 }
 
 /*
- * Neve caindo, só com CSS: duas camadas de flocos (radial-gradient) em
- * mosaico, deslocadas para baixo com transform. A camada ::after é maior,
- * mais lenta e mais transparente, dando sensação de profundidade.
+ * Neve discreta, só com CSS: pontos pequenos e espaçados (radial-gradient em
+ * mosaico) descendo devagar. A camada ::after é maior, mais lenta e mais
+ * transparente, dando sensação de profundidade.
  */
 body::before,
 body::after {
-  --tamanho-mosaico: 200px;
+  --tamanho-mosaico: 280px;
   content: '';
   position: fixed;
   inset: calc(-1 * var(--tamanho-mosaico)) 0 0;
   z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%),
-    radial-gradient(3px 3px at 90px 120px, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 150px 60px, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 60px 170px, #fff 50%, transparent 51%),
-    radial-gradient(3px 3px at 180px 180px, #fff 50%, transparent 51%);
+    radial-gradient(1.5px 1.5px at 30px 40px, var(--cor-texto) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 170px 150px, var(--cor-texto) 50%, transparent 51%),
+    radial-gradient(1px 1px at 230px 70px, var(--cor-texto) 50%, transparent 51%),
+    radial-gradient(1px 1px at 90px 230px, var(--cor-texto) 50%, transparent 51%);
   background-size: var(--tamanho-mosaico) var(--tamanho-mosaico);
-  opacity: 0.8;
-  animation: neve-cair 10s linear infinite;
+  opacity: 0.35;
+  animation: neve-cair 22s linear infinite;
 }
 
 body::after {
-  --tamanho-mosaico: 320px;
-  opacity: 0.45;
-  animation-duration: 18s;
+  --tamanho-mosaico: 420px;
+  opacity: 0.18;
+  animation-duration: 36s;
 }
 
 @keyframes neve-cair {
@@ -57,30 +58,19 @@ body::after {
   }
 }
 
+/* Navbar no topo e conteúdo da página ocupando o resto da tela (ver App.vue). */
 #app {
   position: relative;
   z-index: 1;
-  max-width: 1280px;
   min-height: 100vh;
   min-height: 100dvh;
-  margin: 0 auto;
-  padding: var(--espaco-pagina);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
   font-weight: normal;
 }
 
-a,
-.green {
+a {
   text-decoration: none;
-  color: var(--color-destaque);
-  transition: 0.4s;
-  padding: 3px;
-}
-
-@media (hover: hover) {
-  a:hover {
-    background-color: rgba(212, 165, 55, 0.2);
-  }
+  color: inherit;
+  transition: color 0.2s;
 }

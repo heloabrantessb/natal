@@ -21,7 +21,7 @@ const emit = defineEmits<{
     @click="emit('virar')"
   >
     <span class="carta__interior" aria-hidden="true">
-      <span class="carta__face carta__verso">✦</span>
+      <span class="carta__face carta__verso">n</span>
       <span class="carta__face carta__frente">
         <component :is="ICONES_CARTAS[carta.valor]" class="carta__icone" />
       </span>
@@ -31,7 +31,7 @@ const emit = defineEmits<{
 
 <style scoped>
 .carta {
-  --raio: clamp(6px, 1.5cqi, 10px);
+  --raio: clamp(4px, 1cqi, 6px);
   width: 100%;
   aspect-ratio: 1;
   padding: 0;
@@ -42,7 +42,7 @@ const emit = defineEmits<{
   color: inherit;
   cursor: pointer;
   /* Profundidade do giro 3D. */
-  perspective: 600px;
+  perspective: 700px;
   /* Evita o atraso de duplo toque e o destaque azul ao tocar no celular. */
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -54,7 +54,7 @@ const emit = defineEmits<{
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transition: transform 0.6s cubic-bezier(0.3, 0.1, 0.2, 1);
 }
 
 .carta--virada .carta__interior {
@@ -72,54 +72,47 @@ const emit = defineEmits<{
   -webkit-backface-visibility: hidden;
 }
 
-/* Verso: listras sutis sobre vermelho, moldura dourada dupla e estrela. */
+/* Verso: fundo escuro com hachura fina, moldura dupla discreta e monograma. */
 .carta__verso {
   background:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 12px),
-    linear-gradient(145deg, var(--natal-vermelho-claro), var(--natal-vermelho-escuro));
-  border: 2px solid var(--natal-dourado);
-  box-shadow:
-    inset 0 0 0 4px var(--natal-vermelho),
-    inset 0 0 0 5px rgba(242, 193, 78, 0.6),
-    0 4px 10px rgba(0, 0, 0, 0.35);
-  color: var(--natal-dourado-claro);
-  /* 6% da largura do tabuleiro, entre 1.25rem e 2.5rem. */
-  font-size: clamp(1.25rem, 6cqi, 2.5rem);
-  text-shadow: 0 0 8px rgba(242, 193, 78, 0.6);
-  transition: filter 0.2s;
+    repeating-linear-gradient(45deg, rgba(217, 178, 106, 0.07) 0 1px, transparent 1px 7px),
+    var(--cor-fundo-elevado);
+  border: 1px solid var(--cor-linha-forte);
+  color: var(--cor-ambar);
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 300;
+  /* 4,5% da largura do tabuleiro, entre 0.9rem e 1.4rem. */
+  font-size: clamp(0.9rem, 4.5cqi, 1.4rem);
+  transition: border-color 0.2s;
 }
 
-/* Frente: papel cor de neve com o ícone. Começa girada para aparecer após o giro. */
+.carta__verso::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(217, 178, 106, 0.18);
+  border-radius: calc(var(--raio) / 2);
+}
+
+/* Frente: papel marfim com ícone de traço. Começa girada para aparecer após o giro. */
 .carta__frente {
   transform: rotateY(180deg);
-  background: radial-gradient(circle at 50% 35%, #fff, var(--natal-neve) 70%);
-  border: 2px solid var(--natal-dourado);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  background: var(--cor-papel);
+  border: 1px solid var(--cor-papel-borda);
+  color: var(--cor-tinta);
   transition:
-    border-color 0.3s,
+    color 0.3s,
     box-shadow 0.3s;
 }
 
-/* Par encontrado: moldura verde pinheiro com brilho dourado pulsando uma vez. */
+/* Par encontrado: ícone em âmbar escuro e filete duplo âmbar na borda. */
 .carta--combinada .carta__frente {
-  border-color: var(--natal-verde-claro);
+  color: var(--cor-ambar-escuro);
   box-shadow:
-    0 0 0 3px var(--natal-dourado),
-    0 0 18px rgba(242, 193, 78, 0.7);
-  animation: brilho-par 0.8s ease-out;
-}
-
-@keyframes brilho-par {
-  0% {
-    box-shadow:
-      0 0 0 3px var(--natal-dourado),
-      0 0 0 rgba(242, 193, 78, 0);
-  }
-  50% {
-    box-shadow:
-      0 0 0 3px var(--natal-dourado-claro),
-      0 0 32px rgba(242, 193, 78, 1);
-  }
+    inset 0 0 0 1px var(--cor-ambar),
+    inset 0 0 0 4px var(--cor-papel),
+    inset 0 0 0 5px rgba(217, 178, 106, 0.5);
 }
 
 .carta--combinada {
@@ -127,28 +120,24 @@ const emit = defineEmits<{
 }
 
 .carta__icone {
-  width: 70%;
-  height: 70%;
+  width: 46%;
+  height: 46%;
 }
 
 @media (hover: hover) {
   .carta:not(.carta--virada):hover .carta__verso {
-    filter: brightness(1.15);
+    border-color: var(--cor-ambar);
   }
 }
 
 .carta:focus-visible {
-  outline: 3px solid var(--color-destaque);
+  outline: 1px solid var(--cor-ambar);
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .carta__interior {
     transition: none;
-  }
-
-  .carta--combinada .carta__frente {
-    animation: none;
   }
 }
 </style>

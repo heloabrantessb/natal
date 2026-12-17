@@ -28,6 +28,6 @@ const { cartas, virarCarta } = useJogoMemoria()
    * com o celular deitado: 3 linhas de cartas quadradas ocupam ~3/4 da largura.
    * A view pode informar --altura-disponivel; sem ela, usa a tela inteira.
    */
-  width: min(100%, 560px, var(--altura-disponivel, 100vh - 2 * var(--espaco-pagina)) * 4 / 3);
+  width: min(100%, 480px, var(--altura-disponivel, 100vh - 2 * var(--espaco-pagina)) * 4 / 3);
 }
 </style>

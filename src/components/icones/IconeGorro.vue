@@ -1,17 +1,19 @@
 <template>
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    <path d="M10 46C12 26 24 12 42 12c9 0 14 6 12 14-4-4-10-4-14 0 2 6 6 13 8 20Z" fill="#c62a35" />
-    <path d="M42 12c9 0 14 6 12 14-4-4-10-4-14 0" fill="#9c1f28" />
-    <rect
-      x="6"
-      y="44"
-      width="46"
-      height="12"
-      rx="6"
-      fill="#fff"
-      stroke="#c9d3dd"
-      stroke-width="1.5"
-    />
-    <circle cx="54" cy="28" r="6" fill="#fff" stroke="#c9d3dd" stroke-width="1.5" />
+  <!-- Ícone de traço fino; a cor vem do texto do elemento pai (currentColor). -->
+  <svg
+    viewBox="0 0 24 24"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M5.5 16.5C6 10.5 9.5 6 14 6c2.6 0 4.3 1.6 4.8 4" />
+    <path d="M15.5 16.5c-.5-2.5-1.2-4.6-1.5-6.5" />
+    <rect x="4" y="16.5" width="13.5" height="3" rx="1.5" />
+    <circle cx="19" cy="11.6" r="1.5" />
   </svg>
 </template>
